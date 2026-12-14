@@ -43,8 +43,7 @@ useEffect(() => {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Could not load decisions:", error);
-      return;
+console.error("Could not load decisions:", error.message, error.code, error.details);      return;
     }
 
     setDatabaseDecisions(data ?? []);
@@ -130,9 +129,11 @@ localStorage.setItem(
       {/* TOP NAV */}
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
-          <h1 className="text-2xl font-extrabold tracking-tight">
-            Decision
-          </h1>
+         <img
+  src="/sway-logo.jpg"
+  alt="Sway"
+  className="h-10 w-10 rounded-xl object-cover"
+/>
 
           <div className="flex items-center gap-5">
             <SearchIcon />
